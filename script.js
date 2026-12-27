@@ -201,7 +201,8 @@ function runTimer(duration) {
         // ✅ 종료 오버레이는 여기서만
         const overlay = document.getElementById('end-overlay');
         if (overlay) {
-          overlay.textContent = "⏰ 끝났습니다!";
+          overlay.innerHTML = '<div class="end-check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><p></p><strong>끝났습니다</strong><small>화면을 터치하면 처음으로 돌아갑니다</small>';
+          overlay.querySelector('p').textContent = document.getElementById('timer-title').textContent;
           overlay.classList.remove('hidden');
           overlay.classList.add('timer-end-overlay');
         }
