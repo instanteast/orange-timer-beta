@@ -51,7 +51,7 @@
   </header>
 
   <!-- 버전 정보 -->
-  <div class="version-info">v1.9.0 | 2026-12-26</div>
+  <div class="version-info">v1.9.0 | 2026-12-26 | <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Weather data by Open-Meteo.com</a></div>
 
   <!-- 메인 화면 -->
   <div id="main" class="screen">
@@ -252,6 +252,23 @@
     f.style.cssText = `left:${Math.random() * 100}%; width:${size}px; height:${size}px; animation-duration:${time}s; animation-delay:${-Math.random() * time}s`;
     snow.appendChild(f);
   }
+
+  // 대치동에 지금 눈이 올 때만 눈 내리기 (날씨: Open-Meteo, 10분마다 확인)
+  // 시험해 보려면 주소 끝에 ?snow=1
+  const testSnow = new URLSearchParams(location.search).get('snow') === '1';
+  async function checkSnow() {
+    let on = testSnow;
+    try {
+      const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=37.4945&longitude=127.0625&current=snowfall,weather_code', { cache: 'no-store' });
+      const { current } = await res.json();
+      on = on || current.snowfall > 0 || [71, 73, 75, 77, 85, 86].includes(current.weather_code);
+    } catch (err) {
+      console.warn('날씨를 불러오지 못했습니다:', err);
+    }
+    snow.classList.toggle('on', on);
+  }
+  checkSnow();
+  setInterval(checkSnow, 10 * 60 * 1000);
 
   // 4, 5. 모의고사 7일 전부터 머리띠, 계절마다 소품
   function dress() {
