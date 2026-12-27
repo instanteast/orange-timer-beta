@@ -243,7 +243,7 @@
     const season = m >= 3 && m <= 5 ? 'spring' : m >= 6 && m <= 8 ? 'summer' : m >= 9 && m <= 11 ? 'autumn' : 'winter';
     mascot.dataset.season = season;
     const left = document.getElementById('dday-mock').textContent.match(/D-(\d+|DAY)/i);
-    mascot.classList.toggle('exam', !!left && (left[1].toUpperCase() === 'DAY' || Number(left[1]) <= 7));
+    mascot.classList.toggle('exam', !!left && (left[1].toUpperCase() === 'DAY' || Number(left[1]) <= 100));
   }
   new MutationObserver(dress).observe(document.getElementById('dday-mock'), { childList: true, subtree: true });
   dress();
