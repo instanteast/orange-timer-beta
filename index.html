@@ -150,6 +150,30 @@
   </div>
 
   <!-- 오른쪽 아래 미니 시계 -->
+  <svg id="mascot" viewBox="0 0 120 112" role="button" tabindex="0" aria-label="오렌지 캐릭터">
+    <defs>
+      <filter id="fur" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="6"/>
+      </filter>
+      <radialGradient id="peel" cx="40%" cy="30%" r="75%">
+        <stop offset="0" stop-color="#ffcf7a"/><stop offset=".55" stop-color="#ff9a1f"/><stop offset="1" stop-color="#e86a00"/>
+      </radialGradient>
+    </defs>
+    <path d="M60 24C60 16 62 12 66 9" fill="none" stroke="#6b4a1f" stroke-width="4" stroke-linecap="round"/>
+    <path d="M65 14C73 3 87 4 92 9C86 19 74 21 65 14Z" fill="#48b04f"/>
+    <ellipse cx="60" cy="66" rx="52" ry="44" fill="url(#peel)" filter="url(#fur)"/>
+    <g class="eye"><ellipse cx="44" cy="60" rx="6.5" ry="10" fill="#17120f"/><circle cx="42" cy="55.5" r="2.4" fill="#fff"/></g>
+    <g class="eye"><ellipse cx="76" cy="60" rx="6.5" ry="10" fill="#17120f"/><circle cx="74" cy="55.5" r="2.4" fill="#fff"/></g>
+    <g class="winter"><path d="M18 88Q60 106 102 88" fill="none" stroke="#d8343f" stroke-width="10" stroke-linecap="round"/><path d="M82 95l6 15" stroke="#d8343f" stroke-width="10" stroke-linecap="round"/></g>
+    <g class="spring" fill="#ff9ec4"><circle cx="30" cy="27" r="6"/><circle cx="39" cy="33" r="6"/><circle cx="35" cy="43" r="6"/><circle cx="25" cy="43" r="6"/><circle cx="21" cy="33" r="6"/><circle cx="30" cy="35" r="5" fill="#ffe066"/></g>
+    <g class="summer"><path d="M12 82Q60 112 108 82" fill="none" stroke="#3ba7ff" stroke-width="13" stroke-linecap="round"/><path d="M12 82Q60 112 108 82" fill="none" stroke="#fff" stroke-width="13" stroke-dasharray="14 16"/></g>
+    <path class="autumn" d="M27 18l5 10 9-4-3 11 9 4-10 5 2 8-10-4-5 10-3-12-10 1 7-8-7-8 11 1z" fill="#b9471f"/>
+    <g class="band"><path d="M13 49Q60 27 107 49" fill="none" stroke="#fff" stroke-width="10"/><circle cx="60" cy="38" r="4" fill="#e5252a"/><path d="M106 48l12-5M106 51l11 8" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>
+    <g class="zzz" fill="#8e8e93" font-weight="800"><text x="94" y="30" font-size="14">z</text><text x="104" y="17" font-size="18">z</text></g>
+    <g class="say"><rect x="-62" y="-30" width="126" height="34" rx="17" fill="#fff" stroke="#d2d2d7"/><text x="1" y="-8" text-anchor="middle" font-size="15" font-weight="700" fill="#1d1d1f">오늘도 화이팅!</text></g>
+  </svg>
+
   <div id="mini-clock" aria-live="polite" aria-label="현재 시각"></div>
 
   <!-- JS -->
@@ -171,6 +195,58 @@
   const pb = document.getElementById('pause-btn');
   new MutationObserver(() => pb.classList.toggle('paused', pb.textContent === '▶'))
     .observe(pb, { childList: true });
+</script>
+<script>
+  // ===== 오렌지 캐릭터 =====
+  const mascot = document.getElementById('mascot');
+  const eyes = mascot.querySelectorAll('.eye');
+  const lookAt = (x, y) => eyes.forEach((el) => { el.style.transform = `translate(${x}px, ${y}px)`; });
+
+  // 1. 1분 동안 움직임이 없으면 졸기
+  let sleepTimer;
+  function wake() {
+    mascot.classList.remove('sleep');
+    clearTimeout(sleepTimer);
+    sleepTimer = setTimeout(() => { mascot.classList.add('sleep'); lookAt(0, 0); }, 60000);
+  }
+  ['pointermove', 'pointerdown', 'keydown'].forEach((t) => document.addEventListener(t, wake));
+  wake();
+
+  // 눈이 마우스(터치)를 따라감
+  document.addEventListener('pointermove', (e) => {
+    const r = mascot.getBoundingClientRect();
+    if (!r.width) return;
+    const dx = e.clientX - (r.left + r.width / 2);
+    const dy = e.clientY - (r.top + r.height / 2);
+    const d = Math.hypot(dx, dy) || 1;
+    const k = Math.min(1, d / 200) / d;
+    lookAt(dx * k * 8, dy * k * 7);
+  });
+
+  // 2, 3. 누르면 통 튀며 한마디
+  let sayTimer;
+  function poke() {
+    mascot.classList.remove('boing');
+    void mascot.getBoundingClientRect();
+    mascot.classList.add('boing', 'talk');
+    clearTimeout(sayTimer);
+    sayTimer = setTimeout(() => mascot.classList.remove('talk'), 2000);
+  }
+  mascot.addEventListener('click', poke);
+  mascot.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); poke(); }
+  });
+
+  // 4, 5. 모의고사 7일 전부터 머리띠, 계절마다 소품
+  function dress() {
+    const m = new Date().getMonth() + 1;
+    const season = m >= 3 && m <= 5 ? 'spring' : m >= 6 && m <= 8 ? 'summer' : m >= 9 && m <= 11 ? 'autumn' : 'winter';
+    mascot.dataset.season = season;
+    const left = document.getElementById('dday-mock').textContent.match(/D-(\d+|DAY)/i);
+    mascot.classList.toggle('exam', !!left && (left[1].toUpperCase() === 'DAY' || Number(left[1]) <= 7));
+  }
+  new MutationObserver(dress).observe(document.getElementById('dday-mock'), { childList: true, subtree: true });
+  dress();
 </script>
 </body>
 </html>
