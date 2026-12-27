@@ -2,12 +2,10 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Orange English</title>
 
   <!-- 폰트 -->
-  <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
   <!-- 외부 CSS -->
   <link rel="stylesheet" href="styles.css" />
   
@@ -43,28 +41,28 @@
 <body>
   <!-- 상단 바 -->
   <header class="topbar">
-    <button class="back-btn" onclick="goBack()" aria-label="뒤로 가기">➤</button>
+    <button class="back-btn" onclick="goBack()" aria-label="뒤로 가기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="topbar-title" aria-hidden="true">Orange English Timer</div>
     <div class="topbar-actions">
       <button id="dark-mode-toggle" onclick="toggleDarkMode()" class="dark-mode-btn" aria-label="다크 모드 전환">☾</button>
-      <button class="fullscreen-btn" onclick="toggleFullscreen()" aria-label="전체화면 전환">⛶</button>
+      <button class="fullscreen-btn" onclick="toggleFullscreen()" aria-label="전체화면 전환"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
     </div>
   </header>
 
   <!-- 버전 정보 -->
-  <div class="version-info">v1.9.0-beta | 2026-12-26</div>
+  <div class="version-info">v1.9.0 | 2026-12-26</div>
 
   <!-- 메인 화면 -->
   <div id="main" class="screen">
     <div class="container">
       <h1>Orange English</h1>
       <div class="button-container">
-        <button class="orange-btn" onclick="showScreen('notice')">공지사항</button>
-        <button class="orange-btn" onclick="startTimer(600, '단어 테스트')">단어 테스트</button>
-        <button class="orange-btn" onclick="showScreen('reading-test')">독해 테스트</button>
-        <button class="orange-btn" onclick="startTimer(4200, '모의고사')">모의고사</button>
-        <button class="orange-btn" onclick="startTimer(600, '쉬는 시간')">쉬는 시간</button>
-        <button class="orange-btn" onclick="showScreen('notice-editor')">공지 편집</button>
+        <button class="orange-btn" style="--tint:#ff9f0a" onclick="showScreen('notice')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l8 4V6l-8 4zM18 9a4 4 0 010 6"/></svg></i><b>공지사항</b><small>오늘의 안내</small></button>
+        <button class="orange-btn" style="--tint:#0a84ff" onclick="startTimer(600, '단어 테스트')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L10 5l5 14M7 14h6M17 9h3M17 13h3"/></svg></i><b>단어 테스트</b><small>10분</small></button>
+        <button class="orange-btn" style="--tint:#30b85a" onclick="showScreen('reading-test')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zm0 0v14"/></svg></i><b>독해 테스트</b><small>시간 직접 설정</small></button>
+        <button class="orange-btn" style="--tint:#bf5af2" onclick="startTimer(4200, '모의고사')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg></i><b>모의고사</b><small>70분</small></button>
+        <button class="orange-btn" style="--tint:#ff6482" onclick="startTimer(600, '쉬는 시간')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h11v5a5 5 0 01-5 5h-1a5 5 0 01-5-5zM16 10h1a3 3 0 010 6h-1M9 3v3M13 3v3"/></svg></i><b>쉬는 시간</b><small>10분</small></button>
+        <button class="orange-btn" style="--tint:#8e8e93" onclick="showScreen('notice-editor')"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg></i><b>공지 편집</b><small>내용 바꾸기</small></button>
       </div>
     </div>
   </div>
@@ -166,6 +164,12 @@
     .catch(err => console.error("SW registration failed:", err));
  }
 
+</script>
+<script>
+  // 일시정지 버튼 아이콘을 상태에 맞게 바꿉니다
+  const pb = document.getElementById('pause-btn');
+  new MutationObserver(() => pb.classList.toggle('paused', pb.textContent === '▶'))
+    .observe(pb, { childList: true });
 </script>
 </body>
 </html>
