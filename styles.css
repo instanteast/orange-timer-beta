@@ -171,3 +171,15 @@ body.dark-mode .dark-mode-btn{--icon:url("data:image/svg+xml,%3Csvg xmlns='http:
 #mascot.sleep .eye > *{animation:none; transform:scaleY(.1);}
 #mascot.sleep .zzz{animation:float 2s ease-in-out infinite;}
 @keyframes float{50%{transform:translateY(-5px);}}
+
+/* ===== 캐릭터 크기 축소 ===== */
+#mascot{width:88px; height:82px;}
+@media (max-width:700px){ #mascot{width:64px; height:60px;} }
+
+/* ===== 겨울 눈: 메인 화면에서만 ===== */
+#snow{display:none; position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:900;}
+#main:not(.hidden) ~ #snow:has(~ #mascot[data-season=winter]){display:block;}
+#snow i{position:absolute; top:-12px; border-radius:50%; background:#b9cbe0; opacity:.8; animation:snowfall linear infinite;}
+body.dark-mode #snow i{background:#fff;}
+@keyframes snowfall{50%{margin-left:24px;} to{transform:translateY(105vh);}}
+@media (prefers-reduced-motion:reduce){ #snow{display:none !important;} }
