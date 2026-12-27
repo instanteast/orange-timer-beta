@@ -186,7 +186,7 @@
   <script src="script.js"></script>
 
   <!-- 타이머 종료시 풀 오버레이 -->
-  <div id="end-overlay" class="hidden"></div>
+  <div id="end-overlay" class="hidden" role="button" tabindex="0" onclick="goBack()"></div>
 
   <script>
  if ("serviceWorker" in navigator) {
@@ -253,19 +253,23 @@
     snow.appendChild(f);
   }
 
-  // 대치동에 지금 눈이 올 때만 눈 내리기 (날씨: Open-Meteo, 10분마다 확인)
-  // 시험해 보려면 주소 끝에 ?snow=1
-  const testSnow = new URLSearchParams(location.search).get('snow') === '1';
+  // 대치동에 지금 눈이나 비가 올 때만 내리기 (날씨: Open-Meteo, 10분마다 확인)
+  // 시험해 보려면 주소 끝에 ?snow=1 또는 ?rain=1
+  const params = new URLSearchParams(location.search);
   async function checkSnow() {
-    let on = testSnow;
+    let snowing = params.get('snow') === '1';
+    let raining = params.get('rain') === '1';
     try {
-      const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=37.4945&longitude=127.0625&current=snowfall,weather_code', { cache: 'no-store' });
+      const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=37.4945&longitude=127.0625&current=snowfall,rain,showers,weather_code', { cache: 'no-store' });
       const { current } = await res.json();
-      on = on || current.snowfall > 0 || [71, 73, 75, 77, 85, 86].includes(current.weather_code);
+      const code = current.weather_code;
+      snowing = snowing || current.snowfall > 0 || [71, 73, 75, 77, 85, 86].includes(code);
+      raining = raining || current.rain > 0 || current.showers > 0 || [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99].includes(code);
     } catch (err) {
       console.warn('날씨를 불러오지 못했습니다:', err);
     }
-    snow.classList.toggle('on', on);
+    snow.classList.toggle('on', snowing || raining);
+    snow.classList.toggle('rain', raining && !snowing);
   }
   checkSnow();
   setInterval(checkSnow, 10 * 60 * 1000);
