@@ -100,7 +100,6 @@ input:focus,textarea:focus{outline:3px solid var(--brand); outline-offset:2px;}
 .countdown-danger{animation:danger 1s infinite;}
 @keyframes danger{50%{color:#ff3b30;}}
 .timer-danger{color:#ff453a !important;}
-.timer-end-overlay{position:fixed; inset:0; z-index:3000; display:flex; align-items:center; justify-content:center; background:linear-gradient(160deg,#ffb340,#f56300); color:#fff; font-size:clamp(48px,10vw,120px); font-weight:800;}
 .hide-ui{opacity:0; pointer-events:none;}
 .hide-cursor{cursor:none !important;}
 
@@ -183,3 +182,24 @@ body.dark-mode .dark-mode-btn{--icon:url("data:image/svg+xml,%3Csvg xmlns='http:
 body.dark-mode #snow i{background:#fff;}
 @keyframes snowfall{50%{margin-left:24px;} to{transform:translateY(105vh);}}
 @media (prefers-reduced-motion:reduce){ #snow{display:none !important;} }
+
+/* ===== 비 ===== */
+#snow.rain i{width:2px !important; height:22px !important; border-radius:2px; background:#6f9fd8; animation-name:rainfall; animation-duration:1s !important;}
+#snow.rain i:nth-child(3n){animation-duration:.8s !important;}
+#snow.rain i:nth-child(3n+1){animation-duration:1.25s !important;}
+body.dark-mode #snow.rain i{background:#9cc4f5;}
+@keyframes rainfall{to{transform:translateY(105vh);}}
+
+/* ===== 종료 화면 ===== */
+.timer-end-overlay{position:fixed; inset:0; z-index:3000; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2.5vh; padding:24px; overflow:hidden; cursor:pointer; color:#fff; background:radial-gradient(circle at 50% 35%,#ffb445,#f56300 75%); animation:end-in .45s ease both;}
+.end-check{position:relative; width:min(22vh,180px); aspect-ratio:1; border-radius:50%; display:grid; place-items:center; background:#fff; color:#f56300; box-shadow:0 20px 60px rgba(120,40,0,.3); animation:pop .6s cubic-bezier(.3,1.6,.5,1) both;}
+.end-check::before,.end-check::after{content:""; position:absolute; inset:0; border-radius:50%; border:2px solid rgba(255,255,255,.7); animation:ripple 2.4s ease-out infinite;}
+.end-check::after{animation-delay:1.2s;}
+.end-check svg{width:56%; height:56%; stroke-width:2.6; stroke-dasharray:24; animation:draw .5s .3s ease both;}
+.timer-end-overlay p{margin:2vh 0 0; font-size:clamp(24px,4vw,48px); font-weight:600;}
+.timer-end-overlay strong{font-size:clamp(56px,11vw,150px); line-height:1.1; letter-spacing:-.03em;}
+.timer-end-overlay small{margin-top:3vh; padding:14px 28px; border-radius:999px; font-size:clamp(15px,1.8vw,20px); background:rgba(255,255,255,.2); border:1px solid rgba(255,255,255,.5);}
+@keyframes end-in{from{opacity:0;}}
+@keyframes pop{from{transform:scale(.4); opacity:0;}}
+@keyframes draw{from{stroke-dashoffset:24;}}
+@keyframes ripple{to{transform:scale(2.6); opacity:0;}}
