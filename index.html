@@ -150,6 +150,7 @@
   </div>
 
   <!-- 오른쪽 아래 미니 시계 -->
+  <div id="snow" aria-hidden="true"></div>
   <svg id="mascot" viewBox="0 0 120 112" role="button" tabindex="0" aria-label="오렌지 캐릭터">
     <defs>
       <filter id="fur" x="-20%" y="-20%" width="140%" height="140%">
@@ -165,13 +166,18 @@
     <ellipse cx="60" cy="66" rx="52" ry="44" fill="url(#peel)" filter="url(#fur)"/>
     <g class="eye"><ellipse cx="44" cy="60" rx="6.5" ry="10" fill="#17120f"/><circle cx="42" cy="55.5" r="2.4" fill="#fff"/></g>
     <g class="eye"><ellipse cx="76" cy="60" rx="6.5" ry="10" fill="#17120f"/><circle cx="74" cy="55.5" r="2.4" fill="#fff"/></g>
-    <g class="winter"><path d="M18 88Q60 106 102 88" fill="none" stroke="#d8343f" stroke-width="10" stroke-linecap="round"/><path d="M82 95l6 15" stroke="#d8343f" stroke-width="10" stroke-linecap="round"/></g>
+    <g class="winter">
+      <path d="M90 94l13 17-13 4-9-19z" fill="#2f7d72"/>
+      <path d="M10 82Q60 98 110 82Q111 96 101 103Q60 118 19 103Q9 96 10 82Z" fill="#2f7d72" stroke="#245f57" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M14 93Q60 108 106 93" fill="none" stroke="#f4ead5" stroke-width="4" stroke-dasharray="5 4"/>
+      <path d="M84 108l10-3M86 112l10-3" stroke="#f4ead5" stroke-width="3"/>
+    </g>
     <g class="spring" fill="#ff9ec4"><circle cx="30" cy="27" r="6"/><circle cx="39" cy="33" r="6"/><circle cx="35" cy="43" r="6"/><circle cx="25" cy="43" r="6"/><circle cx="21" cy="33" r="6"/><circle cx="30" cy="35" r="5" fill="#ffe066"/></g>
     <g class="summer"><path d="M12 82Q60 112 108 82" fill="none" stroke="#3ba7ff" stroke-width="13" stroke-linecap="round"/><path d="M12 82Q60 112 108 82" fill="none" stroke="#fff" stroke-width="13" stroke-dasharray="14 16"/></g>
     <path class="autumn" d="M27 18l5 10 9-4-3 11 9 4-10 5 2 8-10-4-5 10-3-12-10 1 7-8-7-8 11 1z" fill="#b9471f"/>
-    <g class="band"><path d="M13 49Q60 27 107 49" fill="none" stroke="#fff" stroke-width="10"/><circle cx="60" cy="38" r="4" fill="#e5252a"/><path d="M106 48l12-5M106 51l11 8" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>
+    <g class="band"><path d="M13 49Q60 27 107 49" fill="none" stroke="#fff" stroke-width="17"/><text x="60" y="43" text-anchor="middle" font-size="14" font-weight="800" fill="#e5252a">열공</text><path d="M106 48l12-5M106 51l11 8" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>
     <g class="zzz" fill="#8e8e93" font-weight="800"><text x="94" y="30" font-size="14">z</text><text x="104" y="17" font-size="18">z</text></g>
-    <g class="say"><rect x="-62" y="-30" width="126" height="34" rx="17" fill="#fff" stroke="#d2d2d7"/><text x="1" y="-8" text-anchor="middle" font-size="15" font-weight="700" fill="#1d1d1f">오늘도 화이팅!</text></g>
+    <g class="say"><rect x="-86" y="-38" width="170" height="44" rx="22" fill="#fff" stroke="#d2d2d7"/><text x="-1" y="-9" text-anchor="middle" font-size="20" font-weight="700" fill="#1d1d1f">오늘도 화이팅!</text></g>
   </svg>
 
   <div id="mini-clock" aria-live="polite" aria-label="현재 시각"></div>
@@ -237,13 +243,23 @@
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); poke(); }
   });
 
+  // 겨울에 내리는 눈
+  const snow = document.getElementById('snow');
+  for (let i = 0; i < 45; i++) {
+    const f = document.createElement('i');
+    const size = 4 + Math.random() * 6;
+    const time = 9 + Math.random() * 9;
+    f.style.cssText = `left:${Math.random() * 100}%; width:${size}px; height:${size}px; animation-duration:${time}s; animation-delay:${-Math.random() * time}s`;
+    snow.appendChild(f);
+  }
+
   // 4, 5. 모의고사 7일 전부터 머리띠, 계절마다 소품
   function dress() {
     const m = new Date().getMonth() + 1;
     const season = m >= 3 && m <= 5 ? 'spring' : m >= 6 && m <= 8 ? 'summer' : m >= 9 && m <= 11 ? 'autumn' : 'winter';
     mascot.dataset.season = season;
     const left = document.getElementById('dday-mock').textContent.match(/D-(\d+|DAY)/i);
-    mascot.classList.toggle('exam', !!left && (left[1].toUpperCase() === 'DAY' || Number(left[1]) <= 100));
+    mascot.classList.toggle('exam', !!left && (left[1].toUpperCase() === 'DAY' || Number(left[1]) <= 7));
   }
   new MutationObserver(dress).observe(document.getElementById('dday-mock'), { childList: true, subtree: true });
   dress();
