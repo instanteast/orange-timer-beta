@@ -103,9 +103,6 @@ input:focus,textarea:focus{outline:3px solid var(--brand); outline-offset:2px;}
 .timer-end-overlay{position:fixed; inset:0; z-index:3000; display:flex; align-items:center; justify-content:center; background:linear-gradient(160deg,#ffb340,#f56300); color:#fff; font-size:clamp(48px,10vw,120px); font-weight:800;}
 .hide-ui{opacity:0; pointer-events:none;}
 .hide-cursor{cursor:none !important;}
-.orange-drop{animation-fill-mode:backwards;}
-@keyframes orange-rain{0%{transform:translate(0,-10vh);}100%{transform:translate(var(--drift),110vh); opacity:.7;}}
-@keyframes orange-explosion{to{transform:translate(var(--dx),var(--dy)) scale(.8); opacity:0;}}
 
 @media (max-width:700px){
   .button-container{grid-template-columns:repeat(2,1fr); gap:12px;}
@@ -149,3 +146,28 @@ body.dark-mode .dark-mode-btn{--icon:url("data:image/svg+xml,%3Csvg xmlns='http:
 /* 버튼 안의 숨긴 글자가 자리를 차지하지 않도록, 아이콘을 버튼 정중앙에 고정 */
 #pause-btn,.dark-mode-btn{position:relative;}
 #pause-btn::before,.dark-mode-btn::before,body.dark-mode .dark-mode-btn::before{position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); margin:0;}
+
+/* ===== D-day 글씨를 공지 크기에 맞춤 ===== */
+.dday-box-bottom div{min-height:110px;}
+.dday-box-bottom div,.dday-box-bottom .highlight,.dday-box-bottom #today-date,.dday-box-bottom .dday-message{font-size:clamp(18px,3vw,24px);}
+
+/* ===== 오렌지 캐릭터 ===== */
+#mascot{display:none; position:fixed; right:14px; bottom:62px; width:110px; height:103px; fill:initial; stroke:none; z-index:998; pointer-events:none;}
+#main:not(.hidden) ~ #mascot{display:block;}
+#mascot .eye{transition:transform .08s linear;}
+@media (max-width:700px){ #mascot{width:76px; height:71px;} }
+
+/* ===== 캐릭터: 공지 화면에도 표시 + 눈 깜빡임 ===== */
+#notice:not(.hidden) ~ #mascot{display:block;}
+#mascot .eye > *{transform-box:view-box; transform-origin:50% 53.6%; animation:wink 4.5s infinite;}
+@keyframes wink{0%,93%,100%{transform:scaleY(1);} 96%{transform:scaleY(.08);}}
+
+/* ===== 캐릭터 기믹 ===== */
+#mascot{overflow:visible; pointer-events:auto; cursor:pointer; transform-origin:50% 100%; -webkit-tap-highlight-color:transparent;}
+#mascot.boing{animation:boing .55s ease;}
+@keyframes boing{25%{transform:scale(1.18,.75);} 55%{transform:translateY(-22px) scale(.9,1.12);} 80%{transform:scale(1.06,.94);}}
+#mascot .winter,#mascot .spring,#mascot .summer,#mascot .autumn,#mascot .band,#mascot .zzz,#mascot .say{display:none;}
+#mascot[data-season=winter] .winter,#mascot[data-season=spring] .spring,#mascot[data-season=summer] .summer,#mascot[data-season=autumn] .autumn,#mascot.exam .band,#mascot.sleep .zzz,#mascot.talk .say{display:inline;}
+#mascot.sleep .eye > *{animation:none; transform:scaleY(.1);}
+#mascot.sleep .zzz{animation:float 2s ease-in-out infinite;}
+@keyframes float{50%{transform:translateY(-5px);}}
